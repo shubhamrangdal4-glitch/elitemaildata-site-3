@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Mail Data — Human-Verified B2B Contact Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#faf9fc;
+    --navy-900:#f2eef7;
+    --navy-800:#ffffff;
+    --navy-700:#e6def2;
+    --navy-600:#d2c3ea;
+    --gold-300:#6d28d9;
+    --gold-400:#5b21b6;
+    --gold-600:#4c1d95;
+    --ink-dark:#ffffff;
+    --parchment:#1a1625;
+    --parchment-dim:#6b6178;
+    --ink-red:#7a3e33;
+    --ok-green:#4f7a4a;
+    --radius-lg:18px;
+    --radius-sm:8px;
+    --max-w:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--navy-950);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(139,92,246,0.10), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(139,92,246,0.07), transparent 45%);
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--parchment);
+    margin:0;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    font-variant-numeric:tabular-nums;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--max-w); margin:0 auto; padding:0 28px;}
+  section[id]{scroll-margin-top:88px;}
+  section{position:relative; z-index:1;}
+
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(250,248,252,0.82);
+    border-bottom:1px solid rgba(139,92,246,0.22);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+    max-width:var(--max-w); margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces',serif; font-size:20px; font-weight:600; color:var(--parchment);
+    text-decoration:none;
+  }
+  .brand-mark{
+    width:30px; height:30px; border-radius:50%;
+    border:1.4px solid var(--gold-400);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--gold-400);
+  }
+  .brand small{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:9.5px;
+    letter-spacing:0.16em; color:var(--gold-400); font-weight:500; text-transform:uppercase;
+  }
+  nav.links{display:flex; gap:32px; font-size:14.5px;}
+  nav.links a{text-decoration:none; color:var(--parchment-dim); transition:color .2s;}
+  nav.links a:hover{color:var(--gold-300);}
+  nav.links a.nav-cta,
+  nav.links a.nav-cta:hover{color:var(--ink-dark);}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--gold-400); color:var(--ink-dark);
+    padding:10px 18px; border-radius:999px;
+    font-size:13.5px; font-weight:600; text-decoration:none;
+    transition:transform .2s, background .2s;
+  }
+  .nav-cta:hover{background:var(--gold-300); transform:translateY(-1px);}
+  .nav-toggle{
+    display:none; background:transparent; border:1px solid var(--navy-600); color:var(--parchment);
+    width:40px; height:40px; border-radius:8px; cursor:pointer; align-items:center; justify-content:center;
+  }
+
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 70px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.85fr; gap:64px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--gold-400);
+    border:1px solid rgba(139,92,246,0.4); border-radius:999px;
+    padding:6px 14px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:"●"; font-size:8px; color:var(--gold-400);}
+  h1.hero-title{
+    font-size:clamp(34px,4.6vw,54px); line-height:1.07; margin-bottom:22px;
+  }
+  h1.hero-title em{font-style:italic; color:var(--gold-300);}
+  .hero-sub{
+    font-size:17px; color:var(--parchment-dim); max-width:480px; margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:38px;}
+  .btn-primary{
+    background:var(--gold-400); color:var(--ink-dark); border:none;
+    padding:14px 26px; border-radius:999px; font-weight:600; font-size:14.5px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    cursor:pointer; transition:transform .2s, background .2s;
+  }
+  .btn-primary:hover{background:var(--gold-300); transform:translateY(-1px);}
+  .btn-ghost{
+    border:1px solid var(--navy-600); color:var(--parchment);
+    padding:14px 26px; border-radius:999px; font-weight:500; font-size:14.5px;
+    text-decoration:none; transition:border-color .2s, color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--gold-400); color:var(--gold-300);}
+  .hero-note{font-size:12.5px; color:var(--parchment-dim); display:flex; align-items:center; gap:8px;}
+  .hero-note svg{flex:none;}
+
+  /* --- Ledger card (signature element) --- */
+  .ledger-wrap{position:relative; perspective:1200px;}
+  .ledger{
+    background:linear-gradient(180deg, var(--navy-800), var(--navy-900));
+    border:1px solid var(--navy-600);
+    border-radius:var(--radius-lg);
+    padding:26px 26px 22px;
+    box-shadow:0 30px 60px -20px rgba(90,60,150,0.15);
+    position:relative; overflow:hidden;
+  }
+  .ledger::before{
+    content:""; position:absolute; inset:0;
+    background-image:repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(139,92,246,0.05) 28px);
+    pointer-events:none;
+  }
+  .ledger-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:1px dashed rgba(139,92,246,0.3); padding-bottom:12px; margin-bottom:16px;
+  }
+  .ledger-head span{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--gold-400); letter-spacing:.08em;}
+  .ledger-row{
+    display:grid; grid-template-columns:26px 1fr auto; gap:12px; align-items:center;
+    padding:10px 0; border-bottom:1px solid rgba(20,10,35,0.08); font-size:13.5px;
+  }
+  .ledger-row:last-of-type{border-bottom:none;}
+  .ledger-idx{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--parchment-dim);}
+  .ledger-field b{display:block; color:var(--parchment); font-weight:500; font-size:13.5px;}
+  .ledger-field small{color:var(--parchment-dim); font-size:11.5px;}
+  .status-pill{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.06em;
+    padding:4px 9px; border-radius:999px; text-transform:uppercase; font-weight:600;
+    background:rgba(127,174,122,0.14); color:var(--ok-green); border:1px solid rgba(127,174,122,0.35);
+    opacity:0; transform:scale(0.6);
+    animation:stampIn 0.4s cubic-bezier(.2,1.4,.4,1) forwards;
+  }
+  .ledger-row:nth-of-type(1) .status-pill{animation-delay:.5s;}
+  .ledger-row:nth-of-type(2) .status-pill{animation-delay:.75s;}
+  .ledger-row:nth-of-type(3) .status-pill{animation-delay:1s;}
+  .ledger-row:nth-of-type(4) .status-pill{animation-delay:1.25s;}
+  @keyframes stampIn{
+    0%{opacity:0; transform:scale(2.2) rotate(-14deg);}
+    60%{opacity:1; transform:scale(0.92) rotate(-4deg);}
+    100%{opacity:1; transform:scale(1) rotate(-4deg);}
+  }
+  .ledger-foot{
+    margin-top:16px; padding-top:14px; border-top:1px dashed rgba(139,92,246,0.3);
+    display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace;
+    font-size:11px; color:var(--parchment-dim);
+  }
+  .ledger-foot b{color:var(--gold-300);}
+  .ledger-tag{
+    position:absolute; top:22px; right:-38px; background:var(--gold-400); color:var(--ink-dark);
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; letter-spacing:.08em;
+    padding:5px 44px; transform:rotate(38deg); box-shadow:0 6px 14px rgba(91,33,182,0.28);
+  }
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    border-top:1px solid rgba(139,92,246,0.22);
+    border-bottom:1px solid rgba(139,92,246,0.22);
+    padding:26px 0; background:rgba(20,10,35,0.02);
+  }
+  .trust-inner{display:flex; align-items:center; gap:28px; flex-wrap:wrap; justify-content:space-between;}
+  .trust-label{font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--parchment-dim);}
+  .market-list{display:flex; gap:10px; flex-wrap:wrap;}
+  .market-tab{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; font-weight:600; color:var(--gold-300);
+    border:1px solid var(--navy-600); padding:7px 14px; border-radius:8px; background:var(--navy-800);
+  }
+
+  /* ---------- Section shared ---------- */
+  .section{padding:88px 0;}
+  .section-head{max-width:600px; margin-bottom:52px;}
+  .section-eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold-400); margin-bottom:14px; display:block;
+  }
+  .section h2{font-size:clamp(26px,3vw,36px); line-height:1.15; margin-bottom:14px;}
+  .section-desc{color:var(--parchment-dim); font-size:15.5px;}
+
+  /* ---------- Process ---------- */
+  .process{position:relative;}
+  .process-line{
+    position:absolute; left:27px; top:14px; bottom:14px; width:1px;
+    background:linear-gradient(180deg, var(--gold-400), transparent 95%);
+    opacity:0.4;
+  }
+  .process-steps{display:flex; flex-direction:column; gap:0;}
+  .p-step{display:grid; grid-template-columns:56px 1fr; gap:24px; padding:26px 0; position:relative;}
+  .p-num{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-dark); font-weight:700;
+    width:44px; height:44px; border-radius:50%; background:var(--gold-400);
+    display:flex; align-items:center; justify-content:center; z-index:1;
+  }
+  .p-step h3{font-size:18.5px; margin-bottom:8px; font-weight:600;}
+  .p-step p{color:var(--parchment-dim); font-size:14.5px; max-width:560px; margin:0;}
+
+  /* ---------- Industries ---------- */
+  .ind-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+  }
+  .ind-card{
+    background:var(--navy-800); border:1px solid var(--navy-700); border-radius:var(--radius-sm);
+    padding:20px 18px; transition:border-color .2s, transform .2s;
+  }
+  .ind-card:hover{border-color:var(--gold-400); transform:translateY(-3px);}
+  .ind-card .ind-ico{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--gold-400); margin-bottom:12px; display:block;}
+  .ind-card h4{font-size:15px; font-weight:600; margin:0 0 6px; color:var(--parchment); font-family:'Inter',sans-serif;}
+  .ind-card p{font-size:12.5px; color:var(--parchment-dim); margin:0;}
+
+  /* ---------- Coverage explorer ---------- */
+  .explorer{
+    display:grid; grid-template-columns:280px 1fr; gap:20px;
+    background:var(--navy-800); border:1px solid var(--navy-700); border-radius:var(--radius-lg);
+    overflow:hidden;
+  }
+  .explorer-list{
+    max-height:420px; overflow-y:auto; border-right:1px solid var(--navy-700);
+    padding:10px;
+  }
+  .cat-btn{
+    display:flex; justify-content:space-between; align-items:center; width:100%;
+    background:transparent; border:none; text-align:left; color:var(--parchment-dim);
+    padding:13px 12px; border-radius:8px; font-size:15px; font-weight:600; font-family:'Inter',sans-serif;
+    cursor:pointer; transition:background .15s, color .15s;
+  }
+  .cat-btn:hover{background:rgba(20,10,35,0.05); color:var(--parchment);}
+  .cat-btn.active{background:rgba(139,92,246,0.16); color:var(--gold-300); font-weight:700;}
+  .cat-btn span{font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:700; color:inherit; opacity:.85;}
+  .explorer-panel{padding:32px;}
+  .ep-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:22px;}
+  .ep-head h3{font-size:34px; font-weight:600;}
+  .ep-count-badge{
+    font-family:'IBM Plex Mono',monospace; font-size:20px; font-weight:700; color:var(--gold-400);
+    border:1px dashed var(--navy-600); padding:9px 18px; border-radius:999px;
+  }
+  .ep-sub-label{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-400); margin:0 0 14px;}
+  .ep-subs{display:flex; flex-wrap:wrap; gap:10px;}
+  .ep-sub-tag{
+    background:var(--navy-900); border:1px solid var(--navy-700); color:var(--parchment-dim);
+    padding:8px 14px; border-radius:8px; font-size:13px;
+  }
+  @media (max-width:700px){
+    .explorer{grid-template-columns:1fr;}
+    .explorer-list{max-height:220px; border-right:none; border-bottom:1px solid var(--navy-700);}
+  }
+
+  /* ---------- Competitor compare tabs ---------- */
+  .compare-tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;}
+  .cmp-tab{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; font-weight:600;
+    background:var(--navy-800); border:1px solid var(--navy-700); color:var(--parchment-dim);
+    padding:9px 16px; border-radius:999px; cursor:pointer; transition:border-color .2s, color .2s, background .2s;
+  }
+  .cmp-tab:hover{border-color:var(--gold-400); color:var(--parchment);}
+  .cmp-tab.active{background:var(--gold-400); color:var(--ink-dark); border-color:var(--gold-400);}
+  .cmp-tagline{color:var(--parchment-dim); font-size:14px; margin:-14px 0 22px;}
+  .compare-note{font-size:12px; color:var(--parchment-dim); margin-top:16px; font-style:italic;}
+
+  /* ---------- Sample preview ---------- */
+  .sample{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;
+  }
+  .sample-card{
+    background:var(--navy-800); border:1px solid var(--navy-700); border-radius:var(--radius-lg);
+    padding:26px; position:relative;
+  }
+  .sample-field{display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid rgba(20,10,35,0.09); font-size:13.5px;}
+  .sample-field:last-child{border-bottom:none;}
+  .sample-field span:first-child{color:var(--parchment-dim);}
+  .sample-field span:last-child{font-family:'IBM Plex Mono',monospace; font-weight:500;}
+  .blurred{filter:blur(6px); user-select:none; transition:filter .4s;}
+  .sample-card.revealed .blurred{filter:blur(0);}
+  .reveal-btn{
+    margin-top:18px; width:100%; background:transparent; border:1px solid var(--gold-400); color:var(--gold-300);
+    padding:11px; border-radius:8px; font-weight:600; font-size:13.5px; cursor:pointer; transition:background .2s, color .2s;
+    font-family:'Inter',sans-serif;
+  }
+  .reveal-btn:hover{background:var(--gold-400); color:var(--ink-dark);}
+  .sample-list{list-style:none; margin:0; padding:0;}
+  .sample-list li{
+    display:flex; gap:14px; padding:16px 0; border-bottom:1px solid rgba(20,10,35,0.09);
+  }
+  .sample-list li:last-child{border-bottom:none;}
+  .sample-list .chk{
+    flex:none; width:22px; height:22px; border-radius:50%; background:rgba(127,174,122,0.14);
+    color:var(--ok-green); border:1px solid rgba(127,174,122,0.35);
+    display:flex; align-items:center; justify-content:center; font-size:12px; margin-top:2px;
+  }
+  .sample-list h5{margin:0 0 4px; font-size:14.5px; font-weight:600; color:var(--parchment);}
+  .sample-list p{margin:0; font-size:13px; color:var(--parchment-dim);}
+
+  /* ---------- Comparison ---------- */
+  .compare{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .cmp-card{border-radius:var(--radius-lg); padding:28px; border:1px solid var(--navy-700);}
+  .cmp-card.bad{background:rgba(143,74,61,0.07); border-color:rgba(143,74,61,0.35);}
+  .cmp-card.good{background:rgba(139,92,246,0.10); border-color:rgba(139,92,246,0.45);}
+  .cmp-title{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:18px; display:block;}
+  .cmp-card.bad .cmp-title{color:var(--ink-red);}
+  .cmp-card.good .cmp-title{color:var(--gold-400);}
+  .cmp-card ul{list-style:none; margin:0; padding:0;}
+  .cmp-card li{display:flex; gap:10px; padding:9px 0; font-size:14px; color:var(--parchment-dim);}
+  .cmp-card.good li{color:var(--parchment);}
+  .cmp-mark{flex:none; font-family:'IBM Plex Mono',monospace; font-weight:700;}
+  .cmp-card.bad .cmp-mark{color:var(--ink-red);}
+  .cmp-card.good .cmp-mark{color:var(--ok-green);}
+
+  /* ---------- Testimonial placeholder ---------- */
+  .quote-card{
+    border:1px dashed var(--navy-600); border-radius:var(--radius-lg);
+    padding:40px; text-align:center; color:var(--parchment-dim);
+  }
+  .quote-card .mark{font-family:'Fraunces',serif; font-size:44px; color:var(--gold-400); line-height:1; display:block; margin-bottom:6px;}
+  .quote-card p{font-size:15px; max-width:520px; margin:0 auto;}
+
+  /* ---------- Testimonials ---------- */
+  .t-scroll{
+    display:flex; gap:18px; overflow-x:auto; padding:6px 6px 18px;
+    scroll-snap-type:x proximity;
+  }
+  .t-scroll::-webkit-scrollbar{height:6px;}
+  .t-scroll::-webkit-scrollbar-thumb{background:var(--navy-700); border-radius:99px;}
+  .t-card{
+    flex:0 0 300px; scroll-snap-align:start;
+    background:var(--navy-800); border:1px solid var(--navy-700); border-radius:var(--radius-lg);
+    padding:24px; display:flex; flex-direction:column;
+  }
+  .t-card .mark{font-family:'Fraunces',serif; font-size:32px; color:var(--gold-400); line-height:1; margin-bottom:8px;}
+  .t-card p.t-quote{font-size:13.5px; line-height:1.6; color:var(--parchment); margin:0 0 20px; flex:1;}
+  .t-person{border-top:1px solid rgba(20,10,35,0.10); padding-top:14px;}
+  .t-person b{display:block; font-size:13.5px; color:var(--parchment); font-weight:600;}
+  .t-person .t-role{font-size:12px; color:var(--gold-300);}
+  .t-person .t-loc{font-size:11.5px; color:var(--parchment-dim); font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- CTA ---------- */
+  .cta-band{
+    margin:0 28px; max-width:calc(var(--max-w) - 56px); margin-left:auto; margin-right:auto;
+    background:linear-gradient(135deg, var(--navy-800), var(--navy-900));
+    border:1px solid var(--gold-600); border-radius:24px;
+    padding:56px 48px; text-align:center; position:relative; overflow:hidden;
+  }
+  .cta-band h2{font-size:clamp(24px,3vw,32px); margin-bottom:14px;}
+  .cta-band p{color:var(--parchment-dim); max-width:460px; margin:0 auto 28px;}
+  .cta-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:64px 0 34px; border-top:1px solid rgba(139,92,246,0.22); margin-top:80px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;}
+  .foot-brand p{color:var(--parchment-dim); font-size:13.5px; max-width:260px;}
+  .foot-col h5{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-400); margin:0 0 16px;}
+  .foot-col ul{list-style:none; margin:0; padding:0;}
+  .foot-col li{margin-bottom:10px;}
+  .foot-col a{text-decoration:none; color:var(--parchment-dim); font-size:13.5px; transition:color .2s;}
+  .foot-col a:hover{color:var(--gold-300);}
+  .foot-bottom{
+    border-top:1px solid rgba(20,10,35,0.09); padding-top:24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:12.5px; color:var(--parchment-dim);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .nav{position:relative;}
+    .nav-toggle{display:flex;}
+    nav.links{
+      display:none; position:absolute; top:100%; left:0; right:0;
+      background:var(--navy-900); border-bottom:1px solid rgba(139,92,246,0.25);
+      flex-direction:column; align-items:flex-start; gap:0; padding:8px 28px 20px; z-index:60;
+    }
+    header.nav-open nav.links{display:flex;}
+    nav.links a{padding:14px 0; border-bottom:1px solid rgba(20,10,35,0.09); width:100%;}
+    nav.links .nav-cta{width:auto; margin-top:16px; border-bottom:none; padding:12px 22px;}
+    .hero-grid{grid-template-columns:1fr;}
+    .ledger-tag{display:none;}
+    .ind-grid{grid-template-columns:repeat(2,1fr);}
+    .sample{grid-template-columns:1fr;}
+    .compare{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .ind-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .cta-band{padding:40px 24px;}
+    .trust-inner{flex-direction:column; align-items:flex-start;}
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--gold-400); outline-offset:3px;}
+  [data-scroll]{cursor:pointer;}
+
+  /* ---------- Chat widget ---------- */
+  .chat-launcher{
+    position:fixed; bottom:24px; right:24px; z-index:100;
+    width:58px; height:58px; border-radius:50%; border:none;
+    background:var(--gold-400); color:#fff; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(91,33,182,0.35);
+    transition:transform .2s;
+  }
+  .chat-launcher:hover{transform:translateY(-2px);}
+  .chat-launcher svg{transition:opacity .15s;}
+  .chat-launcher .icon-close{display:none; position:absolute;}
+  .chat-launcher.open .icon-chat{display:none;}
+  .chat-launcher.open .icon-close{display:block;}
+
+  .chat-panel{
+    position:fixed; bottom:94px; right:24px; z-index:100;
+    width:340px; max-width:calc(100vw - 32px); height:460px; max-height:70vh;
+    background:var(--navy-800); border:1px solid var(--navy-700); border-radius:16px;
+    box-shadow:0 24px 60px rgba(40,20,80,0.22);
+    display:none; flex-direction:column; overflow:hidden;
+  }
+  .chat-panel.open{display:flex;}
+  .chat-head{
+    background:var(--gold-400); color:#fff; padding:16px 18px;
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .chat-head b{font-size:14.5px; font-family:'Fraunces',serif; font-weight:600;}
+  .chat-head span{font-size:11.5px; opacity:.85;}
+  .chat-body{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; background:var(--navy-900);}
+  .chat-msg{max-width:82%; padding:10px 13px; border-radius:14px; font-size:13.5px; line-height:1.5;}
+  .chat-msg.bot{background:var(--navy-800); border:1px solid var(--navy-700); color:var(--parchment); align-self:flex-start; border-bottom-left-radius:4px;}
+  .chat-msg.user{background:var(--gold-400); color:#fff; align-self:flex-end; border-bottom-right-radius:4px;}
+  .chat-quick{display:flex; flex-wrap:wrap; gap:6px; padding:0 16px 12px; background:var(--navy-900);}
+  .chat-quick button{
+    font-size:11.5px; background:var(--navy-800); border:1px solid var(--navy-700); color:var(--gold-400);
+    padding:6px 11px; border-radius:999px; cursor:pointer; font-family:'Inter',sans-serif;
+  }
+  .chat-quick button:hover{border-color:var(--gold-400);}
+  .chat-input-row{display:flex; gap:8px; padding:12px; border-top:1px solid var(--navy-700); background:var(--navy-800);}
+  .chat-input-row input{
+    flex:1; border:1px solid var(--navy-700); background:var(--navy-950); color:var(--parchment);
+    border-radius:999px; padding:10px 14px; font-size:13.5px; font-family:'Inter',sans-serif; outline:none;
+  }
+  .chat-input-row input:focus{border-color:var(--gold-400);}
+  .chat-send{
+    background:var(--gold-400); color:#fff; border:none; width:38px; height:38px; border-radius:50%;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  @media (max-width:480px){
+    .chat-panel{right:16px; left:16px; width:auto; bottom:88px;}
+    .chat-launcher{right:16px; bottom:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" data-scroll="top">
+      <span class="brand-mark">EM</span>
+      <span>Elite Mail Data<small>Human-Verified B2B Data</small></span>
+    </a>
+    <nav class="links">
+      <a data-scroll="process">How verification works</a>
+      <a data-scroll="industries">Industries</a>
+      <a data-scroll="sample">Sample data</a>
+      <a data-scroll="contact">Contact</a>
+      <a class="nav-cta" data-scroll="sample">Get a free sample</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Checked by people, not scripts</span>
+      <h1 class="hero-title">B2B contact data that's<br><em>actually</em> verified.</h1>
+      <p class="hero-sub">Most "verified" lists are scraped and never touched by a human again. Every record in ours is checked by a real researcher before it reaches you — name, title, company domain, and a live inbox.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="mailto:sales@elitemaildata.com?subject=Free%20Sample%20Request&body=Hi%20Elite%20Mail%20Data%2C%0A%0AI'd%20like%20a%20free%20sample%20list.%0A%0ATarget%20industry%3A%20%0ATarget%20country%3A%20%0A">Request a free sample →</a>
+        <a class="btn-ghost" data-scroll="process">See how we verify</a>
+      </div>
+      <div class="hero-note">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#5b21b6" stroke-width="1.2"/><path d="M5 8l2 2 4-4.5" stroke="#5b21b6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        No contract required for your first sample list.
+      </div>
+    </div>
+
+    <div class="ledger-wrap">
+      <div class="ledger">
+        <div class="ledger-tag">Verified</div>
+        <div class="ledger-head">
+          <span>Sample batch — Manufacturing</span>
+          <span>04 / 04 passed</span>
+        </div>
+
+        <div class="ledger-row">
+          <span class="ledger-idx">01</span>
+          <div class="ledger-field"><b>Domain match</b><small>company.com confirmed</small></div>
+          <span class="status-pill">Passed</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-idx">02</span>
+          <div class="ledger-field"><b>Role confirmed</b><small>title cross-checked</small></div>
+          <span class="status-pill">Passed</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-idx">03</span>
+          <div class="ledger-field"><b>Inbox test</b><small>deliverability pinged</small></div>
+          <span class="status-pill">Passed</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-idx">04</span>
+          <div class="ledger-field"><b>Human review</b><small>final researcher sign-off</small></div>
+          <span class="status-pill">Passed</span>
+        </div>
+
+        <div class="ledger-foot">
+          <span>Checked <b>this week</b></span>
+          <span class="mono">EMD-BATCH-0417</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap trust-inner">
+    <span class="trust-label">Core coverage markets</span>
+    <div class="market-list">
+      <span class="market-tab">United States</span>
+      <span class="market-tab">United Kingdom</span>
+      <span class="market-tab">Canada</span>
+      <span class="market-tab">Australia</span>
+      <span class="market-tab">UAE</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">The verification pass</span>
+      <h2>Four checks, every single record.</h2>
+      <p class="section-desc">This is the actual sequence a contact goes through before it's added to a list — not a marketing checklist.</p>
+    </div>
+    <div class="process">
+      <div class="process-line"></div>
+      <div class="process-steps">
+        <div class="p-step">
+          <div class="p-num">01</div>
+          <div><h3>Source the contact</h3><p>Pulled from public business sources and company records — never bought as a pre-scraped bulk file.</p></div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">02</div>
+          <div><h3>Match the domain</h3><p>Email domain is checked against the company's real, current website — not guessed from a pattern.</p></div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">03</div>
+          <div><h3>Confirm the role</h3><p>Job title is cross-checked so you're not emailing someone who left the role two years ago.</p></div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">04</div>
+          <div><h3>Test deliverability</h3><p>A researcher pings the inbox before it ships, so bounces stay low from day one.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="industries" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Where our data is strongest</span>
+      <h2>Built across the industries you sell into.</h2>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card"><span class="ind-ico">01</span><h4>Healthcare</h4><p>Practitioners, clinics, med-tech buyers</p></div>
+      <div class="ind-card"><span class="ind-ico">02</span><h4>Technology</h4><p>SaaS, IT services, software buyers</p></div>
+      <div class="ind-card"><span class="ind-ico">03</span><h4>Finance</h4><p>Banking, insurance, fintech decision-makers</p></div>
+      <div class="ind-card"><span class="ind-ico">04</span><h4>Education</h4><p>Administrators and institutional buyers</p></div>
+      <div class="ind-card"><span class="ind-ico">05</span><h4>Retail</h4><p>Buyers, merchandisers, ecommerce leads</p></div>
+      <div class="ind-card"><span class="ind-ico">06</span><h4>Manufacturing</h4><p>Industrial, plant and procurement leads</p></div>
+      <div class="ind-card"><span class="ind-ico">07</span><h4>Energy</h4><p>Utilities, oil & gas, renewables contacts</p></div>
+      <div class="ind-card"><span class="ind-ico">08</span><h4>Hospitality</h4><p>Hotels, resorts, food-service operators</p></div>
+      <div class="ind-card"><span class="ind-ico">09</span><h4>Real Estate</h4><p>Agencies, developers, property managers</p></div>
+      <div class="ind-card"><span class="ind-ico">10</span><h4>Government</h4><p>Public sector and agency contacts</p></div>
+      <div class="ind-card"><span class="ind-ico">11</span><h4>Automotive</h4><p>Dealers, parts and OEM contacts</p></div>
+      <div class="ind-card"><span class="ind-ico">12</span><h4>Telecommunications</h4><p>Carriers and network operator contacts</p></div>
+      <div class="ind-card"><span class="ind-ico">13</span><h4>Logistics</h4><p>Freight, shipping and supply chain leads</p></div>
+      <div class="ind-card"><span class="ind-ico">14</span><h4>Legal Services</h4><p>Law firms and legal ops contacts</p></div>
+      <div class="ind-card"><span class="ind-ico">15</span><h4>Media & Entertainment</h4><p>Publishing, broadcast, studio contacts</p></div>
+      <div class="ind-card"><span class="ind-ico">16</span><h4>Non-Profit</h4><p>NGOs, foundations, association leads</p></div>
+      <div class="ind-card"><span class="ind-ico">17</span><h4>Construction</h4><p>Contractors, architects, project leads</p></div>
+      <div class="ind-card"><span class="ind-ico">18</span><h4>Food & Beverage</h4><p>Producers, distributors, F&B buyers</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="coverage" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Coverage by category</span>
+      <h2>Your data command centre.</h2>
+      <p class="section-desc">Select a category to see its subcategories. Record counts are placeholders — wire in your real numbers before this goes live.</p>
+    </div>
+    <div class="explorer">
+      <div class="explorer-list" id="catList"></div>
+      <div class="explorer-panel" id="catPanel">
+        <div class="ep-head">
+          <h3 id="epName">Healthcare</h3>
+          <span class="ep-count-badge" id="epCount">— add your count —</span>
+        </div>
+        <p class="ep-sub-label">Subcategories</p>
+        <div class="ep-subs" id="epSubs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sample">
+  <div class="wrap sample" style="grid-template-columns:1fr; max-width:640px;">
+    <div>
+      <span class="section-eyebrow">See it before you buy it</span>
+      <h2 style="margin-bottom:14px;">What a verified record actually looks like.</h2>
+      <p class="section-desc" style="margin-bottom:28px;">This is illustrative formatting — your free sample comes matched to your real target industry and country.</p>
+      <ul class="sample-list">
+        <li><span class="chk">✓</span><div><h5>No shared or resold blocks</h5><p>Your sample and full list are pulled fresh, not a recycled file sent to ten other buyers.</p></div></li>
+        <li><span class="chk">✓</span><div><h5>Company name + domain included</h5><p>Every row carries firmographic context, not just a name and an email.</p></div></li>
+        <li><span class="chk">✓</span><div><h5>Formatted for your CRM</h5><p>Delivered as a clean CSV or Apollo-ready format — no cleanup on your end.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Why it matters</span>
+      <h2>Scraped data costs you later. Verified data doesn't.</h2>
+    </div>
+    <div class="compare">
+      <div class="cmp-card bad">
+        <span class="cmp-title">Typical scraped list</span>
+        <ul>
+          <li><span class="cmp-mark">✕</span> Titles and companies out of date within months</li>
+          <li><span class="cmp-mark">✕</span> Emails guessed from name patterns</li>
+          <li><span class="cmp-mark">✕</span> Same file resold to competing buyers</li>
+          <li><span class="cmp-mark">✕</span> High bounce rate hurts sender reputation</li>
+        </ul>
+      </div>
+      <div class="cmp-card good">
+        <span class="cmp-title">Elite Mail Data</span>
+        <ul>
+          <li><span class="cmp-mark">✓</span> Role and company checked by a researcher</li>
+          <li><span class="cmp-mark">✓</span> Domain-matched, not pattern-guessed</li>
+          <li><span class="cmp-mark">✓</span> Pulled fresh for your request</li>
+          <li><span class="cmp-mark">✓</span> Deliverability tested before it ships</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonials" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">What customers say</span>
+      <h2>Teams across our core markets on working with us.</h2>
+    </div>
+    <div class="t-scroll" id="tScroll"></div>
+  </div>
+</section>
+
+<section class="section" id="compare" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">How we compare</span>
+      <h2>Elite Mail Data vs the platforms you already know.</h2>
+      <p class="section-desc">A fair look at how a delivered, human-verified list stacks up against self-serve database platforms.</p>
+    </div>
+
+    <div class="compare-tabs" id="cmpTabs"></div>
+    <p class="cmp-tagline" id="cmpTagline"></p>
+
+    <div class="compare" id="cmpPanel">
+      <div class="cmp-card bad">
+        <span class="cmp-title" id="cmpThemName">Apollo.io</span>
+        <ul id="cmpThemList"></ul>
+      </div>
+      <div class="cmp-card good">
+        <span class="cmp-title">Elite Mail Data</span>
+        <ul id="cmpUsList"></ul>
+      </div>
+    </div>
+    <p class="compare-note">Competitor pricing and features are publicly reported and change often — worth confirming current details before this goes live.</p>
+  </div>
+</section>
+
+<section class="section" id="contact" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Ready to see your own sample?</h2>
+      <p>Tell us your target industry and country — we'll put together a small, real, verified sample list for you to check yourself.</p>
+      <div class="cta-actions">
+        <a class="btn-primary" href="mailto:sales@elitemaildata.com?subject=Free%20Sample%20Request&body=Hi%20Elite%20Mail%20Data%2C%0A%0AI'd%20like%20a%20free%20sample%20list.%0A%0ATarget%20industry%3A%20%0ATarget%20country%3A%20%0A">Request a free sample →</a>
+        <a class="btn-ghost" data-scroll="process">How verification works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" data-scroll="top" style="margin-bottom:14px; display:inline-flex;">
+          <span class="brand-mark">EM</span><span>Elite Mail Data</span>
+        </a>
+        <p>Human-verified B2B contact data for sales and marketing teams across the US, UK, Canada, Australia and UAE.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a data-scroll="process">How we verify</a></li>
+          <li><a data-scroll="industries">Industries</a></li>
+          <li><a data-scroll="sample">Sample data</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Industries</h5>
+        <ul>
+          <li><a data-scroll="industries">Healthcare</a></li>
+          <li><a data-scroll="industries">Finance</a></li>
+          <li><a data-scroll="industries">Manufacturing</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:sales@elitemaildata.com">sales@elitemaildata.com</a></li>
+          <li><a data-scroll="contact">Request a sample</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Elite Mail Data. All rights reserved.</span>
+      <span>Concept build — swap placeholder copy and email before launch.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-launcher" id="chatLauncher" aria-label="Open chat assistant">
+  <svg class="icon-chat" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <svg class="icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <b>Elite Mail Data Assistant</b>
+    <span>Usually replies in a few minutes</span>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-quick" id="chatQuick">
+    <button data-q="pricing">Pricing</button>
+    <button data-q="sample">Free sample</button>
+    <button data-q="coverage">Coverage</button>
+    <button data-q="verify">How verification works</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Ask a question..." autocomplete="off">
+    <button class="chat-send" id="chatSend" aria-label="Send">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  var categories = [
+    { name: "Healthcare", count: 355062, subs: ["Hospitals", "Clinics", "Pharmacies", "Physicians", "Diagnostics Labs"] },
+    { name: "Technology", count: 243685, subs: ["Software Vendors", "IT Services", "Cloud Providers", "Hardware Manufacturers"] },
+    { name: "Finance", count: 397463, subs: ["Banks", "Insurance", "Fintech", "Investment Firms"] },
+    { name: "Education", count: 436874, subs: ["Universities", "K-12 Schools", "Ed-Tech", "Training Providers"] },
+    { name: "Retail", count: 125687, subs: ["E-commerce", "Department Stores", "Specialty Retail"] },
+    { name: "Manufacturing", count: 823042, subs: ["Industrial Equipment", "Consumer Goods", "Electronics", "Textiles"] },
+    { name: "Energy", count: 489354, subs: ["Oil & Gas", "Utilities", "Renewables"] },
+    { name: "Hospitality", count: 651262, subs: ["Hotels", "Resorts", "Restaurants", "Event Venues"] },
+    { name: "Real Estate", count: 368745, subs: ["Agencies", "Developers", "Property Management"] },
+    { name: "Government", count: 98745, subs: ["Federal Agencies", "State & Local", "Public Procurement"] },
+    { name: "Automotive", count: 85347, subs: ["Dealers", "Parts Suppliers", "OEMs"] },
+    { name: "Telecommunications", count: 158035, subs: ["Carriers", "Network Equipment", "ISPs"] },
+    { name: "Logistics", count: 79685, subs: ["Freight", "Warehousing", "Supply Chain"] },
+    { name: "Legal Services", count: 123854, subs: ["Law Firms", "Legal Ops", "Compliance"] },
+    { name: "Media & Entertainment", count: 68067, subs: ["Publishing", "Broadcast", "Studios"] },
+    { name: "Non-Profit", count: 706842, subs: ["NGOs", "Foundations", "Associations"] },
+    { name: "Construction", count: 156068, subs: ["Contractors", "Architects", "Project Management"] },
+    { name: "Food & Beverage", count: 263085, subs: ["Producers", "Distributors", "F&B Retail"] }
+  ];
+
+  function formatCount(n){
+    return n.toLocaleString('en-US') + ' records';
+  }
+
+  var listEl = document.getElementById('catList');
+  var nameEl = document.getElementById('epName');
+  var countEl = document.getElementById('epCount');
+  var subsEl = document.getElementById('epSubs');
+
+  categories.forEach(function(cat, i){
+    var btn = document.createElement('button');
+    btn.className = 'cat-btn' + (i === 0 ? ' active' : '');
+    btn.innerHTML = '<span>' + cat.name + '</span><span>' + cat.count.toLocaleString('en-US') + '</span>';
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderCategory(cat);
+    });
+    listEl.appendChild(btn);
+  });
+
+  function renderCategory(cat){
+    nameEl.textContent = cat.name;
+    countEl.textContent = formatCount(cat.count);
+    countEl.style.borderStyle = 'solid';
+    countEl.style.color = 'var(--gold-300)';
+    countEl.style.borderColor = 'var(--gold-600)';
+    subsEl.innerHTML = '';
+    cat.subs.forEach(function(s){
+      var tag = document.createElement('span');
+      tag.className = 'ep-sub-tag';
+      tag.textContent = s;
+      subsEl.appendChild(tag);
+    });
+  }
+  renderCategory(categories[0]);
+  var comparisons = {
+    "Apollo.io": {
+      tagline: "Self-serve database + outreach platform",
+      them: ["Credit-based seat plans, roughly $49–149/user/month (annual billing for the best rate)", "Large database (~230M+ contacts); reviewers report accuracy dips outside North America", "Built for teams that also want built-in email sequencing and a dialer"],
+      us: ["No per-seat license — you request a list, we verify it, you own it", "Every contact hand-checked, not just scraped and pattern-matched", "Good fit if you just need clean contacts, not a full outreach suite"]
+    },
+    "ZoomInfo": {
+      tagline: "Enterprise database, quote-only contracts",
+      them: ["Custom quotes, typically starting around $15,000+/year", "Annual or multi-year contracts; auto-renewal clauses are common", "Large database with intent data, aimed at enterprise revenue teams"],
+      us: ["No multi-year lock-in — order what you need, when you need it", "No seat minimums, so it works for a 2-person team or a 20-person one", "Best fit if a full intent-data platform is more than your team needs right now"]
+    },
+    "Lusha": {
+      tagline: "Chrome-extension lookups",
+      them: ["Per-seat plans around $49–79/month, sold as prospecting credits", "Strong in Europe/UK; built more for one-off lookups than bulk lists", "Best for grabbing a contact while browsing LinkedIn"],
+      us: ["Built for bulk, targeted lists — hundreds of contacts at once, not one at a time", "Delivered pre-verified, no browsing and revealing contacts individually", "Better fit when you need a campaign-ready list"]
+    },
+    "Cognism": {
+      tagline: "Compliance-focused enterprise data",
+      them: ["Positioned around GDPR/compliance for international outreach", "Custom enterprise pricing, sold through a sales process", "Strong choice for large teams doing regulated, cross-border outreach"],
+      us: ["Simpler to start with — no enterprise sales cycle just to get a sample", "Transparent, per-list pricing instead of a custom quote", "Best fit when you want a fast sample before any bigger commitment"]
+    },
+    "Seamless.AI": {
+      tagline: "Real-time contact search",
+      them: ["Credit-based; paid tiers often $147/month+, free tier is very limited", "Markets \"live\" search, but reviewers report inconsistent accuracy", "Auto-renewal and cancellation friction are commonly reported"],
+      us: ["Flat, upfront pricing per list — no auto-renewal surprises", "Every record is checked by a researcher, not just pulled live and hoped for", "Nothing to cancel — there's no subscription running in the background"]
+    },
+    "UpLead": {
+      tagline: "Real-time verification at export",
+      them: ["Starts around $74/month, credit-based, with a bounce credit-back policy", "95% accuracy guarantee, verified at the moment of export", "A genuinely solid option if a self-serve tool fits your workflow"],
+      us: ["Similar accuracy bar, delivered as a finished list instead of a tool you operate", "No monthly subscription if you only need a list occasionally", "Good fit if you'd rather receive a list than run the searches yourself"]
+    },
+    "RocketReach": {
+      tagline: "Large lookup index",
+      them: ["700M+ profiles indexed, but many are algorithmically inferred, not verified", "Lookup-based pricing around $69/month, sold on annual contracts", "Good for casual, one-off lookups across a huge range of people"],
+      us: ["Every contact is confirmed by a person, not inferred from a pattern", "Focused on 5 core markets (US, UK, Canada, Australia, UAE) rather than global breadth", "Better fit when accuracy on a smaller list matters more than sheer index size"]
+    }
+  };
+
+  var cmpTabsEl = document.getElementById('cmpTabs');
+  var cmpTaglineEl = document.getElementById('cmpTagline');
+  var cmpThemNameEl = document.getElementById('cmpThemName');
+  var cmpThemListEl = document.getElementById('cmpThemList');
+  var cmpUsListEl = document.getElementById('cmpUsList');
+
+  Object.keys(comparisons).forEach(function(name, i){
+    var tab = document.createElement('button');
+    tab.className = 'cmp-tab' + (i === 0 ? ' active' : '');
+    tab.textContent = name;
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.cmp-tab').forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      renderComparison(name);
+    });
+    cmpTabsEl.appendChild(tab);
+  });
+
+  function renderComparison(name){
+    var c = comparisons[name];
+    cmpTaglineEl.textContent = c.tagline;
+    cmpThemNameEl.textContent = name;
+    cmpThemListEl.innerHTML = '';
+    cmpUsListEl.innerHTML = '';
+    c.them.forEach(function(point){
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="cmp-mark">✕</span> ' + point;
+      cmpThemListEl.appendChild(li);
+    });
+    c.us.forEach(function(point){
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="cmp-mark">✓</span> ' + point;
+      cmpUsListEl.appendChild(li);
+    });
+  }
+  renderComparison(Object.keys(comparisons)[0]);
+  var testimonials = [
+    { name:"Daniel Carter", role:"Sales Director", loc:"Austin, Texas, USA", quote:"EliteMailData made it much easier for our team to identify relevant B2B prospects. The database was well organized and straightforward to use for our outreach campaigns." },
+    { name:"Emily Morgan", role:"Marketing Manager", loc:"Manchester, England, UK", quote:"We were looking for targeted business contacts and found the database easy to work with. The information was presented clearly and helped us streamline our prospecting process." },
+    { name:"Liam Anderson", role:"Business Development Manager", loc:"Melbourne, Victoria, Australia", quote:"The targeting options were useful for our requirements. EliteMailData provided the type of business contact data we needed to support our outreach efforts." },
+    { name:"Sophia Bennett", role:"Operations Director", loc:"Chicago, Illinois, USA", quote:"The ordering process was simple and the data was delivered in a convenient format. It saved our team a considerable amount of time on prospect research." },
+    { name:"James Wilson", role:"Managing Director", loc:"Birmingham, England, UK", quote:"We needed a focused B2B database for a specific market, and EliteMailData was able to provide a list aligned with our criteria. Overall, a smooth experience." },
+    { name:"Olivia Harris", role:"Head of Sales", loc:"Sydney, New South Wales, Australia", quote:"The database gave our sales team a useful source of prospects to work with. The contact information was clearly structured and easy to import into our workflow." },
+    { name:"Ethan Brooks", role:"Growth Manager", loc:"Denver, Colorado, USA", quote:"EliteMailData helped us reduce the amount of manual research involved in building our prospect list. The data was organized in a way that made it easy for our team to get started." },
+    { name:"Charlotte Taylor", role:"Commercial Director", loc:"London, England, UK", quote:"We appreciated the straightforward communication and delivery process. The database provided a practical foundation for our B2B prospecting activities." },
+    { name:"Noah Mitchell", role:"Sales Manager", loc:"Brisbane, Queensland, Australia", quote:"The list was easy to review and work with, and the targeting was relevant to our campaign. It was a convenient resource for our sales outreach." },
+    { name:"Grace Thompson", role:"Marketing Director", loc:"Miami, Florida, USA", quote:"We were able to get targeted business contacts without spending as much time researching prospects manually. The database was easy to use and integrate into our marketing workflow." }
+  ];
+
+  var tScrollEl = document.getElementById('tScroll');
+  testimonials.forEach(function(t){
+    var card = document.createElement('div');
+    card.className = 't-card';
+    card.innerHTML =
+      '<span class="mark">&ldquo;</span>' +
+      '<p class="t-quote">' + t.quote + '</p>' +
+      '<div class="t-person"><b>' + t.name + '</b>' +
+      '<div class="t-role">' + t.role + '</div>' +
+      '<div class="t-loc">' + t.loc + '</div></div>';
+    tScrollEl.appendChild(card);
+  });
+  var navToggle = document.getElementById('navToggle');
+  var headerEl = document.querySelector('header');
+  navToggle.addEventListener('click', function(){
+    var isOpen = headerEl.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-scroll]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      var id = el.getAttribute('data-scroll');
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      headerEl.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+  var chatRules = [
+    { keys: ["price","pricing","cost","how much","fee"], reply: "We don't sell seat-based subscriptions — you pay per list, based on industry and country. Share your target industry and we can give you a straight number." },
+    { keys: ["sample","free","trial","test"], reply: "Happy to set that up — tell me your target industry and country, or email sales@elitemaildata.com and our team will send a free sample list." },
+    { keys: ["coverage","country","countries","market","region"], reply: "Our core coverage is the United States, United Kingdom, Canada, Australia and UAE, across 18 industries." },
+    { keys: ["verify","verification","accurate","accuracy","bounce","quality"], reply: "Every contact goes through 4 checks: domain match, role confirmation, an inbox deliverability test, and a final human review before it ships." },
+    { keys: ["industry","industries","sector"], reply: "We cover 18 industries including Healthcare, Technology, Finance, Manufacturing, Real Estate and more — check the Industries section above for the full list." },
+    { keys: ["human","agent","talk","call","phone","support"], reply: "Of course — email sales@elitemaildata.com and a real person on our team will get back to you." },
+    { keys: ["hi","hello","hey"], reply: "Hi there! Ask me about pricing, coverage, industries, or how our verification process works." }
+  ];
+  var chatFallback = "I don't have an answer for that yet — email sales@elitemaildata.com and our team will help directly.";
+
+  var chatLauncher = document.getElementById('chatLauncher');
+  var chatPanel = document.getElementById('chatPanel');
+  var chatBody = document.getElementById('chatBody');
+  var chatInput = document.getElementById('chatInput');
+  var chatSend = document.getElementById('chatSend');
+  var chatQuick = document.getElementById('chatQuick');
+  var chatStarted = false;
+
+  function addChatMsg(text, sender){
+    var msg = document.createElement('div');
+    msg.className = 'chat-msg ' + sender;
+    msg.textContent = text;
+    chatBody.appendChild(msg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function botReply(userText){
+    var lower = userText.toLowerCase();
+    var rule = chatRules.find(function(r){
+      return r.keys.some(function(k){ return lower.indexOf(k) !== -1; });
+    });
+    setTimeout(function(){
+      addChatMsg(rule ? rule.reply : chatFallback, 'bot');
+    }, 450);
+  }
+
+  function openChat(){
+    chatPanel.classList.add('open');
+    chatLauncher.classList.add('open');
+    if (!chatStarted){
+      chatStarted = true;
+      addChatMsg("Hi! I'm the Elite Mail Data assistant. Ask me about pricing, coverage, samples, or verification — or tap a quick question below.", 'bot');
+    }
+  }
+  function closeChat(){
+    chatPanel.classList.remove('open');
+    chatLauncher.classList.remove('open');
+  }
+
+  chatLauncher.addEventListener('click', function(){
+    chatPanel.classList.contains('open') ? closeChat() : openChat();
+  });
+
+  function sendChat(){
+    var val = chatInput.value.trim();
+    if (!val) return;
+    addChatMsg(val, 'user');
+    chatInput.value = '';
+    botReply(val);
+  }
+  chatSend.addEventListener('click', sendChat);
+  chatInput.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') sendChat();
+  });
+  chatQuick.querySelectorAll('button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var map = { pricing:"What's your pricing?", sample:"Can I get a free sample?", coverage:"What coverage do you have?", verify:"How does verification work?" };
+      var text = map[btn.getAttribute('data-q')];
+      addChatMsg(text, 'user');
+      botReply(text);
+    });
+  });
+</script>
+</body>
+</html>
